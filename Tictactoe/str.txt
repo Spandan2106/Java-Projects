@@ -1,0 +1,18 @@
+Tictactoe/
+├── pom.xml
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── com/
+    │   │       └── example/
+    │   │           └── tictactoe/
+    │   │               ├── TictactoeApplication.java
+    │   │               └── GameController.java
+    │   └── resources/
+    │       ├── static/
+    │       │   └── css/
+    │       │       └── style.css
+    │       └── templates/
+    │           └── game.html
+    └── test/
+        └── java/

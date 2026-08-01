@@ -1,0 +1,173 @@
+:root {
+    --board-bg: #2c3e50;
+    --cell-bg: #34495e;
+    --x-color: #3498db;
+    --o-color: #e74c3c;
+    --text-color: #ecf0f1;
+    --win-color: #2ecc71;
+    --draw-color: #f39c12;
+    --font: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font);
+    /* Updated background for a dynamic, animated gradient */
+    background: linear-gradient(270deg, #1e2b38, #2c3e50, #3498db, #e74c3c);
+    background-size: 400% 400%;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    /* Animation for the background */
+    animation: dynamicBackground 15s ease infinite;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    animation: fadeIn 0.8s ease-out;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    background-color: var(--board-bg);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.cell {
+    background-color: var(--cell-bg);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cell a {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.cell:not(.game-over):hover {
+    background-color: #4a6572;
+}
+
+.x-marker {
+    color: var(--x-color);
+    animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.o-marker {
+    color: var(--o-color);
+    animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Game over state */
+.game-over .cell a {
+    cursor: not-allowed;
+}
+
+#status-area {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#message {
+    font-size: 1.5rem;
+    font-weight: 400;
+    transition: color 0.5s;
+}
+
+#message.win {
+    color: var(--win-color);
+    font-weight: 700;
+    animation: tada 1s, glow 1.5s infinite alternate;
+}
+
+#message.draw {
+    color: var(--draw-color);
+    font-weight: 700;
+    animation: shake 0.5s;
+}
+
+.new-game-btn {
+    background-color: var(--win-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s 0.5s backwards; /* Delay fade in */
+}
+
+.new-game-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+}
+
+/* Animations */
+@keyframes dynamicBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tada {
+    from { transform: scale3d(1, 1, 1); }
+    10%, 20% { transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -5deg); }
+    30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 5deg); }
+    40%, 60%, 80% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -5deg); }
+    to { transform: scale3d(1, 1, 1); }
+}
+
+@keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px var(--win-color), 0 0 20px var(--win-color); }
+    to { text-shadow: 0 0 20px var(--win-color), 0 0 30px var(--win-color); }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h1>Tic Tac Toe</h1>
+
+    <div id="game-board" th:classappend="${winner != null ? 'game-over' : ''}">
+        <div class="cell" th:each="cell, iterStat : ${board}">
+            <!-- The link is active only if the cell is empty and there is no winner -->
+            <a th:if="${cell.isEmpty() and winner == null}" th:href="@{/move(slot=${iterStat.index})}">
+                <span class="marker"></span>
+            </a>
+            <!-- If the cell is not empty, just display the content -->
+            <span th:unless="${cell.isEmpty()}" th:text="${cell}" th:classappend="${cell == 'X' ? 'x-marker' : 'o-marker'}"></span>
+        </div>
+    </div>
+
+    <div id="status-area">
+        <p id="message"
+           th:text="${message}"
+           th:classappend="${winner != null ? (winner == 'draw' ? 'draw' : 'win') : ''}">
+            Game status message
+        </p>
+
+        <!-- The "New Game" button appears only when the game is over -->
+        <a th:if="${winner != null}" href="/" class="new-game-btn">Start New Game</a>
+    </div>
+
+</div>
+
+</body>
+</html>
